@@ -1,6 +1,6 @@
 # Resources
 
-- [Integration User Documentation](https://www.elastic.co/guide/en/integrations/current/introduction.html)
+- [Integrations User Documentation](https://www.elastic.co/guide/en/integrations/current/introduction.html)
 - [Integrations Developer Guide](https://www.elastic.co/guide/en/integrations-developer/current/index.html)
 
 # Wiki
