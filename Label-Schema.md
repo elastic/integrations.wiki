@@ -1,5 +1,3 @@
-# Label Schema in the Integrations Repository
-
 The integrations repository uses several types of labels to manage issues and pull requests effectively. Below is a summary of the label schema:
 
 ## Integration Labels
