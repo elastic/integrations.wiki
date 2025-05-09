@@ -277,7 +277,7 @@ Manifest file:
 - name: enable_request_tracer
   type: bool
   title: Enable request tracing
-  default: false
+  default: false ← NOTE THIS IS REQUIRED
   multi: false
   required: false
   show_user: false
