@@ -22,6 +22,7 @@ development guide.
   - [Defining an ECS field without using an external definition](#defining-an-ecs-field-without-using-an-external-definition)
   - [Field names must not contain asterisks](#field-names-must-not-contain-asterisks)
   - [Non-ECS root fields must be namespaced by the package name](#non-ecs-root-fields-must-be-namespaced-by-the-package-name)
+  - [Optimizing Indices Using Constant Keyword Fields](#optimizing-indices-using-constant-keyword-fields)
 - Transforms
   - [Increment transform version on changes](#increment-transform-version-on-changes)
 - Agent Config Templates
@@ -211,6 +212,64 @@ packages. Two packages should not declare the same field with different types.
 This practice gives each package a namespace over which it has exclusive control
 and eliminates data view conflicts.
 
+### Optimizing Indices Using Constant Keyword Fields
+
+A [`constant_keyword`][es_constant_keyword_type] field is a specialized
+`keyword` type in Elasticsearch where all documents in the index share the same
+value. This data type offers benefits in terms of storage efficiency and query
+optimization. However, there's a crucial caveat: once the constant value is set
+by the first ingested document, all subsequent documents must either have the
+same value or omit the field entirely; otherwise, ingestion will fail.
+
+To avoid issues and optimize storage when using `constant_keyword`, follow these
+best practices:
+
+1. Define the constant value for the field within your index mappings.
+2. Exclude the field from `_source`. Ensure that the document does not include
+   the field, preventing the value from being stored in `_source`.
+
+**Example Field Definition:**
+
+```yaml
+# fields/ecs.yml
+- name: observer.vendor
+  external: ecs
+  type: constant_keyword
+  value: Elastic
+```
+
+If the data shipper (e.g. Elastic Agent) sends the field, add a step to remove
+it in the ingest pipeline:
+
+```yaml
+# ingest_pipeline/default.yml
+- remove:
+    field: observer.vendor
+    ignore_missing: true
+```
+
+**Commonly defined constant keyword fields:**
+
+- `event.dataset`
+- `event.module`
+- `threat.feed.name`
+- `threat.feed.dashboard_id`
+- `observer.product`
+- `observer.type`
+- `observer.vendor`
+- `cloud.provider`
+
+**Special considerations for Elasticsearch Transforms:**
+
+1. **Transforms and multiple data streams**: If your transform consumes data
+   from multiple data streams, avoid using `constant_keyword` in the transform's
+   mappings if it results in documents with varying values being merged into the
+   destination index. For instance, use a `keyword` type instead of
+   `constant_keyword` for fields like `data_stream.dataset`.
+2. **Field visibility in transforms**: If the source index declares a field as
+   `constant_keyword` but does not include it in `_source`, the transform will
+   not see the field.
+
 ## Transforms
 
 ### Increment transform version on changes
@@ -316,6 +375,7 @@ of how/why to reconstruct the test input.
 See r’s [comment on the value of commit messages](https://groups.google.com/g/golang-dev/c/s07ZUR8ZDHo/m/i-rIsknbAwAJ).
 
 [ecs_related_ip]: https://www.elastic.co/docs/reference/ecs/ecs-related#field-related-ip
+[es_constant_keyword_type]: https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/keyword#constant-keyword-field-type
 [es_convert_processor]: https://www.elastic.co/docs/reference/enrich-processor/convert-processor
 [es_terminate_processor]: https://www.elastic.co/docs/reference/enrich-processor/terminate-processor
 [package_spec_object_type]: https://github.com/elastic/package-spec/blob/1cc4c47ba53bc1cd3d7385988d582b9ef21a2e49/spec/integration/data_stream/fields/fields.spec.yml#L332-L374
