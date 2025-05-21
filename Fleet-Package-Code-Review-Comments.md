@@ -185,7 +185,7 @@ where the number is intended to be treated as an integer, it should either be
 converted to a string within the CEL program, or converted to an integer within
 the ingest pipeline using a script processor to avoid having the number rendered
 in scientific notation, which otherwise happens when the number has a magnitude
-greater than 1e7. If the number has a magnitude greater at least 1p53, it should
+greater than 1e7. If the number has a magnitude greater than at least 1p53, it should
 be converted to a string within the CEL program to avoid loss of precision
 during serialization/deserialization.
 
