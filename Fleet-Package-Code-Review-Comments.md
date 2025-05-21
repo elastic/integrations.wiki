@@ -174,6 +174,21 @@ The `terminate` processor was introduced in Elasticsearch 8.16.0.
       if: ctx.error?.message != null && ctx.message == null && ctx.event?.original == null
 ```
 
+### CEL input data streams send all numbers as `double`
+
+The CEL input sends all numbers to be published as `float64` within the event
+objects that are serialized and sent to Elasticsearch. Depending on the
+publication mechanism, this will reach Elasticsearch either as a `double`
+(when published via the disk queue) or as a `double` when the number is large
+enough (magnitude at least 1e6; when published via the memory queue). For cases
+where the number is intended to be treated as an integer, it should either be
+converted to a string within the CEL program, or converted to an integer within
+the ingest pipeline using a script processor to avoid having the number rendered
+in scientific notation, which otherwise happens when the number has a magnitude
+greater than 1e7. If the number has a magnitude greater at least 1p53, it should
+be converted to a string within the CEL program to avoid loss of precision
+during serialization/deserialization.
+
 ## Field Definitions
 
 ### Defining an ECS field without using an external definition
