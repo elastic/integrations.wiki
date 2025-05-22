@@ -18,6 +18,7 @@ development guide.
   - [Script processors should have a tag and description](#script-processors-should-have-a-tag-and-description)
   - [Case-insensitive string comparison should use equalsIgnoreCase](#case-insensitive-string-comparison-should-use-equalsignorecase)
   - [Use a terminate processor with inputs that produce failure events](#use-a-terminate-processor-with-inputs-that-produce-failure-events)
+  - [CEL input data streams send all numbers as double](#cel-input-data-streams-send-all-numbers-as-double)
 - Field Definitions
   - [Defining an ECS field without using an external definition](#defining-an-ecs-field-without-using-an-external-definition)
   - [Field names must not contain asterisks](#field-names-must-not-contain-asterisks)
