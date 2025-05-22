@@ -177,18 +177,22 @@ The `terminate` processor was introduced in Elasticsearch 8.16.0.
 
 ### CEL input data streams send all numbers as `double`
 
-The CEL input sends all numbers to be published as `float64` within the event
-objects that are serialized and sent to Elasticsearch. Depending on the
-publication mechanism, this will reach Elasticsearch either as a `double`
-(when published via the disk queue) or as a `double` when the number is large
-enough (magnitude at least 1e6; when published via the memory queue). For cases
-where the number is intended to be treated as an integer, it should either be
-converted to a string within the CEL program, or converted to an integer within
-the ingest pipeline using a script processor to avoid having the number rendered
-in scientific notation, which otherwise happens when the number has a magnitude
-greater than 1e7. If the number has a magnitude greater than at least 1p53, it should
-be converted to a string within the CEL program to avoid loss of precision
-during serialization/deserialization.
+The CEL input transmits numbers as `float64` within event objects, which are
+then serialized and sent to Elasticsearch. Depending on the publication
+mechanism, these numbers may be treated as doubles in Elasticsearch.
+Specifically, when published via the disk queue, they remain doubles
+irrespective of their size. However, when published through the memory queue,
+only values with magnitude ≥1e6 are converted to doubles.
+
+When a number is intended to be treated as an integer, it's advisable to convert
+them to strings within the CEL program or use a `script` processor in the ingest
+pipeline. This prevents Elasticsearch from rendering them in scientific
+notation, which occurs for numbers with magnitudes ≥1e7.
+
+To maintain precision, numbers exceeding 1p53 should be converted to strings
+within the CEL program. For integers, this means the safe range is
+[-(2<sup>53</sup> - 1), 2<sup>53</sup> - 1)]. This avoids loss of precision
+during serialization and deserialization processes.
 
 ## Field Definitions
 
