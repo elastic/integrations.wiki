@@ -189,9 +189,9 @@ them to strings within the CEL program or use a `script` processor in the ingest
 pipeline. This prevents Elasticsearch from rendering them in scientific
 notation, which occurs for numbers with magnitudes ≥1e7.
 
-To maintain precision, numbers exceeding 1p53 should be converted to strings
+To maintain precision, numbers exceeding 0x1p53 should be converted to strings
 within the CEL program. For integers, this means the safe range is
-[-(2<sup>53</sup> - 1), 2<sup>53</sup> - 1)]. This avoids loss of precision
+[-(2<sup>53</sup> - 1), 2<sup>53</sup> - 1]. This avoids loss of precision
 during serialization and deserialization processes.
 
 ## Field Definitions
