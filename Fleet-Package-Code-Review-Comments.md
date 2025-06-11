@@ -120,7 +120,7 @@ This is the recommended format for the error message:
 
 ```yaml
 on_failure:
-  - append:
+  - set:
       field: event.kind
       value: pipeline_error
   - append:
