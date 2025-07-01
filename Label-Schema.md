@@ -60,4 +60,5 @@ The integrations repository uses several types of labels to manage issues and pu
 - **Management**: Applied based on:
     - `bugfix`, `enhancement`, and `breaking-change` should be applied based on the change types added to the changelog.yml files in the pull request
     - `dashboard` should be applied when a file matching `packages/*/kibana/dashboard/*.json` is added or modified
+    - `documentation` should be applied when any file with a `.md` extension is added or modified 
     - `New Integration` is applied when a new package is added
