@@ -30,6 +30,7 @@ development guide.
   - [Variables referenced in Handlebars must be declared in manifests](#variables-referenced-in-handlebars-must-be-declared-in-manifests)
   - [Request trace logging must be safely configured if used](#request-trace-logging-must-be-safely-configured-if-used)
   - [CEL / httpjson: cursor updates require a published event](#cel-httpjson-cursor-updates-require-a-published-event)
+  - [CEL: returned state requirements](#cel-returned-state-requirements)
 - Git
   - [Commit messages](#commit-messages)
 
@@ -374,6 +375,34 @@ received.
 
 The dummy event can be discarded by using a Beats `drop_event` processor to
 prevent publishing it to Elasticsearch.
+
+### CEL: returned state requirements
+
+When using the CEL input, the final returned evaluation state must be usable by
+the next interval's evaluation. This means that all fields that are required
+for program evaluation must be included in the final state when it is returned,
+including in cases where the evaluation returns an error message under the
+control of the CEL program — runtime errors that are not under the control of
+the CEL program do not need to do this since the input exits under these
+conditions.
+
+While it is possible to explicitly set all necessary fields in all return paths,
+this may lead to longer programs, and also increases the risk of failure to
+update all necessary code paths in future code changes.
+
+The simplest approach to achieve this requirement is to wrap the entire program
+with a call to `state.with`. This will guarantee that all of the fields that are
+in the input state will be returned in the result and any changed fields will be
+updated. In most cases this is the recommended approach, but in some cases it
+may be more appropriate to use a more localized `state.with` call, or to
+explicitly set fields.
+
+```
+program: |-
+  state.with(
+    <rest of program>
+  )
+```
 
 ## Git
 
