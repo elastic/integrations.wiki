@@ -24,22 +24,23 @@ The integrations repository uses several types of labels to manage issues and pu
 |----------------------------------------|--------------------------------------|---------------------------------------------------------|
 | @elastic/cloud-security-posture        | Team:Cloud Security                  | Cloud Security team                                     |
 | @elastic/ecosystem                     | Team:Ecosystem                       | Packages Ecosystem team                                 |
-| @elastic/elastic-agent                 | Team:Elastic-Agent                   | Platform - Ingest - Agent                               |
 | @elastic/elastic-agent-data-plane      | Team:Elastic-Agent-Data-Plane        | Agent Data Plane team                                   |
+| @elastic/elastic-agent                 | Team:Elastic-Agent                   | Platform - Ingest - Agent                               |
 | @elastic/fleet                         | Team:Fleet                           | Fleet team                                              |
+| @elastic/integration-experience        | Team:Integration-Experience          | Security Integrations Integration Experience            |
 | @elastic/obs-cloudnative-monitoring    | Team:Cloudnative-Monitoring          | Cloud Native Monitoring team                            |
 | @elastic/obs-ds-hosted-services        | Team:obs-ds-hosted-services          | Observability Hosted Services team                      |
 | @elastic/obs-infraobs-integrations     | Team:Obs-InfraObs                    | Observability Infrastructure Monitoring team            |
 | @elastic/obs-ux-infra_services-team    | Team:obs-ux-infra_services           | Obs UX: Infra & Services team                           |
 | @elastic/search-extract-and-transform  | Team:Search-Extract and Transform    | Search - Extract and Transform team                     |
 | @elastic/sec-applied-ml                | Team:Security-Applied ML             | Elastic Security Protections Machine Learning (ML) team |
-| @elastic/sec-deployment-and-devices    | Team:Security-Deployment and Devices | Deployment and Devices Security team                    |
+| @elastic/sec-deployment-and-devices    | Team:Security-Deployment and Devices | DEPRECATED Deployment and Devices Security team         |
 | @elastic/sec-linux-platform            | Team:Security-Linux Platform         | Linux Platform Security team                            |
 | @elastic/sec-windows-platform          | Team:Security-Windows Platform       | Security Windows Platform team                          |
 | @elastic/security-asset-management     | Team:Asset Mgt                       | Security Assets Management team                         |
 | @elastic/security-service-integrations | Team:Security-Service Integrations   | Security Service Integrations team                      |
-| @elastic/stack-monitoring              | Team:Stack Monitoring                | Stack Monitoring team                                   |
 | @elastic/sit-crest-contractors         | Team:Sit-Crest                       | Crest developers on the Security Integrations team      |
+| @elastic/stack-monitoring              | Team:Stack Monitoring                | Stack Monitoring team                                   |
 
 ## Maintainer Labels
 
