@@ -29,6 +29,7 @@ development guide.
 - Agent Config Templates
   - [Variables referenced in Handlebars must be declared in manifests](#variables-referenced-in-handlebars-must-be-declared-in-manifests)
   - [Request trace logging must be safely configured if used](#request-trace-logging-must-be-safely-configured-if-used)
+  - [Request trace logging should be configured at the data stream level](#request-trace-logging-should-be-configured-at-the-data-stream-level)
   - [CEL / httpjson: cursor updates require a published event](#cel-httpjson-cursor-updates-require-a-published-event)
   - [CEL: returned state requirements](#cel-returned-state-requirements)
 - Git
@@ -362,6 +363,15 @@ Manifest file:
   required: false
   show_user: false
 ```
+
+### Request trace logging must be safely configured if used
+
+When adding a new data stream, or adding request tracing to an existing data
+stream, the manifest configuration variable should be placed at the data stream
+level if it does not already exist at the input level. Placing the configuration
+at the input level increases the load on other agent policies and adds
+unnecessary logging of unrelated data streams, increasing risk of secret leakage
+and file system load.
 
 ### CEL / httpjson: cursor updates require a published event
 
