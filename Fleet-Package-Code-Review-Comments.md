@@ -364,7 +364,7 @@ Manifest file:
   show_user: false
 ```
 
-### Request trace logging must be safely configured if used
+### Request trace logging should be configured at the data stream level
 
 When adding a new data stream, or adding request tracing to an existing data
 stream, the manifest configuration variable should be placed at the data stream
