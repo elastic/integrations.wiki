@@ -429,7 +429,7 @@ which case the major remains at v0. The size of the change is not relevant.
 ### Use of `bugfix`/`enhancement`/`breaking-change`
 
 Changelog entries must include a set of changes each of which must include
-a descripton, a type and a link to the PR that made the change.
+a description, a type and a link to the PR that made the change.
 
 The type of a change can be `bugfix`, `enhancement` or `breaking-change`. In
 cases where a change is a breaking change, both `breaking-change` _and_ one of
