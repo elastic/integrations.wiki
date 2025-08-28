@@ -32,6 +32,9 @@ development guide.
   - [Request trace logging should be configured at the data stream level](#request-trace-logging-should-be-configured-at-the-data-stream-level)
   - [CEL / httpjson: cursor updates require a published event](#cel-httpjson-cursor-updates-require-a-published-event)
   - [CEL: returned state requirements](#cel-returned-state-requirements)
+- Changelog Entries
+  - [Versioning changes](#versioning-changes)
+  - [Use of `bugfix`/`enhancement`/`breaking-change`](#use-of-bugfixenhancementbreaking-change)
 - Git
   - [Commit messages](#commit-messages)
 
@@ -412,6 +415,37 @@ program: |-
   state.with(
     <rest of program>
   )
+```
+
+## Changelog Entries
+
+### Versioning Changes
+
+Changelog entries include a version. We use Semver for package versioning
+(vMAJOR.MINOR.PATCH). This means that bugfixes bump patch and enhancements bump
+minor. Breaking changes bump major, unless the version is v0.MINOR.PATCH in
+which case the major remains at v0. The size of the change is not relevant.
+
+### Use of `bugfix`/`enhancement`/`breaking-change`
+
+Changelog entries must incluted a set of changes each of which must include
+a descripton, a type and a link to the PR that made the change.
+
+The type of a change can be `bugfix`, `enhancement` or `breaking-change`. In
+cases where a change is a breaking change, both `breaking-change` _and_ one of
+`bugfix` or `enhancement` should be included. The description for the `bugfix`
+or `enhancement` should explain the improvement and the description for the
+`breaking-change` should explain how the change breaks users.
+
+```
+- version: "2.0.0"
+  changes:
+    - description: Fix CPU overheating when spacebar is held down.
+      type: bugfix
+      link: https://github.com/elastic/integrations/pull/1
+    - description: CPU temperature rise cannot be configured to signify control with spacebar held down.
+      type: breaking-change
+      link: https://github.com/elastic/integrations/pull/1
 ```
 
 ## Git
