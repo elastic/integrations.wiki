@@ -45,7 +45,7 @@ development guide.
 
 Use the minimum spec version (`format_version`) that supports all the features needed by the package, because the latest version may not be supported, even by recent or upcoming releases.
 
-More information: [Guidelines for the format version to use in a package](https://github.com/elastic/elastic-package/blob/main/docs/howto/format_version.md#what-format-version-to-choose-for-a-package)
+See [Guidelines for the format version to use in a package](https://github.com/elastic/elastic-package/blob/main/docs/howto/format_version.md#what-format-version-to-choose-for-a-package) for more information.
 
 ### Variable shadowing is not allowed
 
