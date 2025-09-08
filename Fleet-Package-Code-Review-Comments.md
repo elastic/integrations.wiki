@@ -6,6 +6,7 @@ development guide.
 **Table of Contents**
 
 - Manifests
+  - [Don't use the latest package spec version](#dont-use-the-latest-package-spec-version)
   - [Variable shadowing is not allowed](#variable-shadowing-is-not-allowed)
   - [Avoid YAML key names containing dots](#avoid-yaml-key-names-containing-dots)
 - Ingest Pipelines
@@ -39,6 +40,12 @@ development guide.
   - [Commit messages](#commit-messages)
 
 ## Manifests
+
+### Don't use the latest package spec version
+
+Use the minimum spec version (`format_version`) that supports all the features needed by the package, because the latest version may not be supported, even by recent or upcoming releases.
+
+More information: [Guidelines for the format version to use in a package](https://github.com/elastic/elastic-package/blob/main/docs/howto/format_version.md#what-format-version-to-choose-for-a-package)
 
 ### Variable shadowing is not allowed
 
