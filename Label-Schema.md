@@ -2,7 +2,7 @@ The integrations repository uses several types of labels to manage issues and pu
 
 ## Integration Labels
 
-- **Format**: `Integration:{package_name}` (where `package_name` is the directory name containing the package)
+- **Format**: `Integration:{package_name}` (where `package_name` is the directory name containing the package) (labels longer than 50 characters are truncated to meet GitHub requirements)
 - **Color**:
     - Active integrations (exists in main): `FFFFFF` (white)
     - Deprecated integrations: `F9D0C4` (pale pink)
