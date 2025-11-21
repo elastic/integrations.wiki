@@ -9,6 +9,7 @@ development guide.
   - [Don't use the latest package spec version](#dont-use-the-latest-package-spec-version)
   - [Variable shadowing is not allowed](#variable-shadowing-is-not-allowed)
   - [Avoid YAML key names containing dots](#avoid-yaml-key-names-containing-dots)
+  - [Ensure `dynamic_dataset` and `dynamic_namespace` are set when using `routing_rules`](#ensure-dynamic_dataset-and-dynamic_namespace-are-set-when-using-routing_rules)
 - Ingest Pipelines
   - [Unnecessary null-safe ctx dereference](#unnecessary-null-safe-ctx-dereference)
   - [Convert processors for IP type must have a side effect](#convert-processors-for-ip-type-must-have-a-side-effect)
@@ -73,6 +74,26 @@ elasticsearch.dynamic_dataset: true
 ```
 
 See [https://github.com/elastic/package-spec/issues/538](https://github.com/elastic/package-spec/issues/538).
+
+### Ensure `dynamic_dataset` and `dynamic_namespace` are set when using `routing_rules`
+
+When re-routing using `routing_rules.yml`, the source data stream's 
+`manifest.yml` must contain following configuration:
+
+```yaml
+elasticsearch:
+  dynamic_dataset: true
+  dynamic_namespace: true
+```
+
+Without this, the Elastic Agent will not have permissions to write into the 
+target data stream and the indexing operation will fail with following error:
+
+```
+"Cannot index event 'REDACTED' (status=403): {\"type\":\"security_exception\",\"reason\":\"action [indices:data/write/bulk[s]] is unauthorized for API key id [REDACTED] of user [elastic/fleet-server] on indices [REROUTE_TARGET], this action is granted by the index privileges [create_doc,create,delete,index,write,all]\"}, dropping event!"
+```
+
+See [elastic/package-spec#327](https://github.com/elastic/package-spec/pull/327) for more information.
 
 ## Ingest Pipelines
 
