@@ -16,6 +16,7 @@ development guide.
   - [Grok patterns should be anchored](#grok-patterns-should-be-anchored)
   - [related.ip is populated when any other ECS ip fields are used](#relatedip-is-populated-when-any-other-ecs-ip-fields-are-used)
   - [Pipeline on_failure handler must set event.kind: pipeline_error](#pipeline-on_failure-handler-must-set-eventkind-pipeline_error)
+  - [Pipeline on_failure handler must preserve original event](#pipeline-on_failure-handler-must-preserve-original-event)
   - [Pipeline on_failure handler must set error.message](#pipeline-on_failure-handler-must-set-errormessage)
   - [Script processors should have a tag and description](#script-processors-should-have-a-tag-and-description)
   - [Case-insensitive string comparison should use equalsIgnoreCase](#case-insensitive-string-comparison-should-use-equalsignorecase)
@@ -143,19 +144,34 @@ When an ingest pipeline fails due to an unhandled error the ECS `event.kind`
 field should be set to `pipeline_error`. This makes it clear that the pipeline
 failed in some way.
 
+### Pipeline on_failure handler must preserve original event
+
+When an ingest pipeline fails, the `preserve_original_event` tag should be
+appended to the `tags` field. This tag triggers the retention of the
+`event.original` field, which contains the raw event data before processing.
+This preserved data is essential for troubleshooting and debugging pipeline
+failures, as it allows you to see exactly what input caused the failure.
+
+Without this tag, the `event.original` field may be removed during processing,
+making it difficult or impossible to diagnose what went wrong.
+
 ### Pipeline on_failure handler must set error.message
 
 When an ingest pipeline fails due to an unhandled error the ECS `error.message`
 field should be set to a value that includes the error and any additional
 context.
 
-This is the recommended format for the error message:
+This is the recommended format for the on_failure handler:
 
 ```yaml
 on_failure:
   - set:
       field: event.kind
       value: pipeline_error
+  - append:
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
   - append:
       field: error.message
       value: >-
