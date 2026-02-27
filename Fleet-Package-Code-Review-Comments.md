@@ -554,5 +554,5 @@ See r’s [comment on the value of commit messages](https://groups.google.com/g/
 [es_constant_keyword_type]: https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/keyword#constant-keyword-field-type
 [es_convert_processor]: https://www.elastic.co/docs/reference/enrich-processor/convert-processor
 [es_terminate_processor]: https://www.elastic.co/docs/reference/enrich-processor/terminate-processor
-[es_geoip_processor_code]: https://github.com/elastic/elasticsearch/blob/main/modules/ingest-geoip/src/main/java/org/elasticsearch/ingest/geoip/GeoIpProcessor.java
+[es_geoip_processor_code]: https://github.com/elastic/elasticsearch/blob/efff6e27dc2f21acc877ba23ed5d0bc4e7f05a9b/modules/ingest-geoip/src/main/java/org/elasticsearch/ingest/geoip/GeoIpProcessor.java#L103
 [package_spec_object_type]: https://github.com/elastic/package-spec/blob/1cc4c47ba53bc1cd3d7385988d582b9ef21a2e49/spec/integration/data_stream/fields/fields.spec.yml#L332-L374
