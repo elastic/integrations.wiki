@@ -22,6 +22,7 @@ development guide.
   - [Case-insensitive string comparison should use equalsIgnoreCase](#case-insensitive-string-comparison-should-use-equalsignorecase)
   - [Use a terminate processor with inputs that produce failure events](#use-a-terminate-processor-with-inputs-that-produce-failure-events)
   - [CEL input data streams send all numbers as double](#cel-input-data-streams-send-all-numbers-as-double)
+  - [GeoIP processors must have an if condition](#geoip-processors-must-have-an-if-condition)
 - Field Definitions
   - [Defining an ECS field without using an external definition](#defining-an-ecs-field-without-using-an-external-definition)
   - [Field names must not contain asterisks](#field-names-must-not-contain-asterisks)
@@ -242,6 +243,44 @@ To maintain precision, numbers exceeding 0x1p53 should be converted to strings
 within the CEL program. For integers, this means the safe range is
 [-(2<sup>53</sup> - 1), 2<sup>53</sup> - 1]. This avoids loss of precision
 during serialization and deserialization processes.
+
+### GeoIP processors must have an `if` condition
+
+Every `geoip` processor must include an `if` condition that checks whether the
+source field exists before executing. Do not rely on `ignore_missing: true` as a
+substitute — even with `ignore_missing` set, the processor is still invoked and
+performs a [database validity check][es_geoip_processor_code] that traverses
+cluster state metadata on every call.
+
+With an `if` condition that evaluates to false, the `ConditionalProcessor` skips
+the inner processor entirely — no field resolution and no database validity
+check.
+
+The overhead of skipping the `if` check is significant at scale. In a large
+deployment processing over 100 billion events/day, `geoip` processors without
+`if` conditions accounted for ~60% of total ingest pipeline CPU cost, with ~95%
+of invocations being wasted on documents that lacked the relevant IP field.
+
+Correct ✅
+```yaml
+  - geoip:
+      tag: geoip_source_ip_into_source_geo
+      if: ctx.source?.ip != null
+      field: source.ip
+      target_field: source.geo
+```
+
+Incorrect ❌
+```yaml
+  - geoip:
+      tag: geoip_source_ip_into_source_geo
+      field: source.ip
+      target_field: source.geo
+      ignore_missing: true
+```
+
+See [elastic/integrations#17581](https://github.com/elastic/integrations/issues/17581)
+for more information.
 
 ## Field Definitions
 
@@ -515,4 +554,5 @@ See r’s [comment on the value of commit messages](https://groups.google.com/g/
 [es_constant_keyword_type]: https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/keyword#constant-keyword-field-type
 [es_convert_processor]: https://www.elastic.co/docs/reference/enrich-processor/convert-processor
 [es_terminate_processor]: https://www.elastic.co/docs/reference/enrich-processor/terminate-processor
+[es_geoip_processor_code]: https://github.com/elastic/elasticsearch/blob/main/modules/ingest-geoip/src/main/java/org/elasticsearch/ingest/geoip/GeoIpProcessor.java
 [package_spec_object_type]: https://github.com/elastic/package-spec/blob/1cc4c47ba53bc1cd3d7385988d582b9ef21a2e49/spec/integration/data_stream/fields/fields.spec.yml#L332-L374
