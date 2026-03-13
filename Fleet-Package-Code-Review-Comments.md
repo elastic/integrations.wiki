@@ -39,6 +39,8 @@ development guide.
 - Changelog Entries
   - [Versioning changes](#versioning-changes)
   - [Use of `bugfix`/`enhancement`/`breaking-change`](#use-of-bugfixenhancementbreaking-change)
+- Documentation
+  - [Markdown tables must have a blank line before them](#markdown-tables-must-have-a-blank-line-before-them)
 - Git
   - [Commit messages](#commit-messages)
 
@@ -531,6 +533,36 @@ or `enhancement` should explain the improvement and the description for the
       link: https://github.com/elastic/integrations/pull/1
 ```
 
+## Documentation
+
+### Markdown tables must have a blank line before them
+
+Markdown tables require a blank line immediately before the table header row. Without this blank line, the table will not render correctly and will appear as malformed text.
+
+This applies to all markdown files in the package, including README templates in `_dev/build/docs/`.
+
+Correct ✅
+```markdown
+The following table describes the available options:
+
+| Option | Description |
+|--------|-------------|
+| foo    | Does foo    |
+| bar    | Does bar    |
+```
+
+Incorrect ❌
+```markdown
+The following table describes the available options:
+| Option | Description |
+|--------|-------------|
+| foo    | Does foo    |
+| bar    | Does bar    |
+```
+
+See [this issue][doc_markdown_table] on how it actually renders incorrectly without blank line.
+
+
 ## Git
 
 ### Commit messages
@@ -556,3 +588,4 @@ See r’s [comment on the value of commit messages](https://groups.google.com/g/
 [es_terminate_processor]: https://www.elastic.co/docs/reference/enrich-processor/terminate-processor
 [es_geoip_processor_code]: https://github.com/elastic/elasticsearch/blob/efff6e27dc2f21acc877ba23ed5d0bc4e7f05a9b/modules/ingest-geoip/src/main/java/org/elasticsearch/ingest/geoip/GeoIpProcessor.java#L103
 [package_spec_object_type]: https://github.com/elastic/package-spec/blob/1cc4c47ba53bc1cd3d7385988d582b9ef21a2e49/spec/integration/data_stream/fields/fields.spec.yml#L332-L374
+[doc_markdown_table]: https://github.com/elastic/integrations/issues/17796
