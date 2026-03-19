@@ -38,6 +38,7 @@ The integrations repository uses several types of labels to manage issues and pu
 | @elastic/sec-linux-platform            | Team:Security-Linux Platform         | Linux Platform Security team                            |
 | @elastic/sec-windows-platform          | Team:Security-Windows Platform       | Security Windows Platform team                          |
 | @elastic/security-asset-management     | Team:Asset Mgt                       | Security Assets Management team                         |
+| @elastic/security-defend-workflows     | Team:Defend Workflows                | Security team for Endpoint and OSQuery workflows        |
 | @elastic/security-service-integrations | Team:Security-Service Integrations   | Security Service Integrations team                      |
 | @elastic/sit-crest-contractors         | Team:SDE-Crest                       | Crest developers on the Security Integrations team      |
 | @elastic/stack-monitoring              | Team:Stack Monitoring                | Stack Monitoring team                                   |
