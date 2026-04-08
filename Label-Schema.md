@@ -22,7 +22,7 @@ The integrations repository uses several types of labels to manage issues and pu
 
 | github_team                            | label_name                           | label_description                                       |
 |----------------------------------------|--------------------------------------|---------------------------------------------------------|
-| @elastic/cloud-security-posture        | Team:Cloud Security                  | Cloud Security team                                     |
+| @elastic/cloud-services                | Team:Security-Cloud Services         | Cloud Services team                                     |
 | @elastic/ecosystem                     | Team:Ecosystem                       | Packages Ecosystem team                                 |
 | @elastic/elastic-agent-data-plane      | Team:Elastic-Agent-Data-Plane        | Agent Data Plane team                                   |
 | @elastic/elastic-agent                 | Team:Elastic-Agent                   | Platform - Ingest - Agent                               |
