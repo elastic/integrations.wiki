@@ -10,6 +10,7 @@ The integrations repository uses several types of labels to manage issues and pu
 - **Description**: Contains the integration title (taken from the manifest), optionally followed by support information:
     - Partner supported: "(Partner supported)"
     - Community supported: "(Community supported)"
+    - Integration does not exist in main branch of the repository: "[Integration not found in source]"
 - **Purpose**: Identifies which integration package an issue or PR is associated with. Because GitHub has a limit of 100 labels per issue or pull request, there is a special `Integration:All` label that should be used for bulk changes. For pull requests, the integration labels should correlate directly to the modified packages.
 - **Label Creation**: New labels will be added _after_ a new integration merges to the `main` branch. Before that time, use the general `New Integration` label.
 
