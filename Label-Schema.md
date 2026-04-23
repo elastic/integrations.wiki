@@ -2,7 +2,8 @@ The integrations repository uses several types of labels to manage issues and pu
 
 ## Integration Labels
 
-- **Format**: `Integration:{package_name}` (where `package_name` is the directory name containing the package) (labels longer than 50 characters are truncated to meet GitHub requirements)
+- **Format**: `Integration:{package_name}` (where `package_name` is the value of the `name` field in the package's `manifest.yml`) (labels longer than 50 characters are truncated to meet GitHub requirements)
+- **Uniqueness**: Package names are guaranteed to be unique by CI in the `elastic/integrations` repository. This guarantee exists because packages are no longer required to live under the top-level `packages/` directory, so directory names are no longer unique across the repo.
 - **Color**:
     - Active integrations (exists in main): `FFFFFF` (white)
     - Deprecated integrations: `F9D0C4` (pale pink)
@@ -63,6 +64,6 @@ The integrations repository uses several types of labels to manage issues and pu
 - **Purpose**: Indicates the type of changes in a pull request.
 - **Management**: Applied based on:
     - `bugfix`, `enhancement`, and `breaking-change` should be applied based on the change types added to the changelog.yml files in the pull request
-    - `dashboard` should be applied when a file matching `packages/*/kibana/dashboard/*.json` is added or modified
+    - `dashboard` should be applied when a file matching `<package_path>/kibana/dashboard/*.json` is added or modified (where `<package_path>` is the repo-relative path to a package directory, typically under `packages/`)
     - `documentation` should be applied when any file with a `.md` extension is added or modified 
     - `New Integration` is applied when a new package is added
