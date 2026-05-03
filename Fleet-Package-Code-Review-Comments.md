@@ -36,6 +36,8 @@ development guide.
   - [Request trace logging should be configured at the data stream level](#request-trace-logging-should-be-configured-at-the-data-stream-level)
   - [CEL / httpjson: cursor updates require a published event](#cel-httpjson-cursor-updates-require-a-published-event)
   - [CEL: returned state requirements](#cel-returned-state-requirements)
+  - [CEL: secrets should use `secret_state` if available for the stack version](#cel-secrets-should-use-secret_state-if-available-for-the-stack-version)
+  - [CEL: `redact` must be configured](#cel-redact-must-be-configured)
 - Changelog Entries
   - [Versioning changes](#versioning-changes)
   - [Use of `bugfix`/`enhancement`/`breaking-change`](#use-of-bugfixenhancementbreaking-change)
@@ -501,6 +503,65 @@ program: |-
     <rest of program>
   )
 ```
+
+### CEL: secrets should use `secret_state` if available for the stack version
+
+When a CEL data stream needs access to secrets — API keys, tokens, or other credentials that are not covered by the input's `auth` configuration — declare them in `secret_state` rather than `state`. Values in `secret_state` are stored encrypted by Fleet (when the manifest variable sets `secret: true`) and are placed at `state.secret` at runtime. The input rejects any configuration where the top-level `state` contains a `secret` key, so the two mechanisms cannot collide.
+
+`state.secret` is unconditionally added to the debug-log redaction list, so secrets placed there are automatically masked without any `redact` configuration. CEL programs that derive transient secrets at runtime (session tokens, etc.) should stash them under `state.secret` for the same reason.
+
+Because secrets must survive between evaluation loops, the program must include `state.secret` in its return value. Using a top-level `state.with(…)` (as recommended in [CEL: returned state requirements](#cel-returned-state-requirements)) handles this automatically.
+
+**Manifest variable example:**
+
+```yaml
+- name: api_key
+  type: password
+  title: API Key
+  secret: true
+  required: true
+```
+
+**Agent template example:**
+
+```yaml
+secret_state:
+  api_key: {{api_key}}
+```
+
+**CEL program usage:**
+
+```
+state.secret.api_key    # available in the program
+```
+
+> **Availability:** Elastic Agent v8.19.14+, v9.2.8+, v9.3.3+, v9.4.0+.
+> Packages targeting older stacks must fall back to `state` and an explicit `redact` entry.
+
+### CEL: `redact` must be configured
+
+Every CEL data stream should include a `redact` block in the agent template. At debug log level the input logs the full `state` object before and after evaluation, which will expose any secrets held in state. Without a `redact` configuration the input emits a warning on each run.
+
+If all secrets are under `state.secret` (via `secret_state`) and no other sensitive fields exist in state, an empty field list silences the warning:
+
+```yaml
+redact:
+  fields: ~
+```
+
+If the program holds sensitive values outside `state.secret` (for example, credentials passed via `state` on older stacks), list them explicitly:
+
+```yaml
+redact:
+  fields:
+    - client_secret
+    - access_token
+    - client_token
+```
+
+Fields under the `auth` configuration are never exposed to `state` and do not need to be redacted.
+
+> **Availability:** Elastic Agent v8.7.0+. All stacks that support the CEL input in practice have this feature.
 
 ## Changelog Entries
 
