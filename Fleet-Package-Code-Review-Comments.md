@@ -535,7 +535,7 @@ secret_state:
 state.secret.api_key    # available in the program
 ```
 
-> **Availability:** Elastic Agent v8.19.14+, v9.2.8+, v9.3.3+, v9.4.0+.
+> **Availability:** Elastic Agent v8.19.16+, v9.3.5+, v9.4.1+.
 > Packages targeting older stacks must fall back to `state` and an explicit `redact` entry.
 
 ### CEL: `redact` must be configured
