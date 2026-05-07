@@ -13,7 +13,7 @@ The integrations repository uses several types of labels to manage issues and pu
     - Community supported: "(Community supported)"
     - Integration does not exist in main branch of the repository: "[Integration not found in source]"
 - **Purpose**: Identifies which integration package an issue or PR is associated with. Because GitHub has a limit of 100 labels per issue or pull request, there is a special `Integration:All` label that should be used for bulk changes. For pull requests, the integration labels should correlate directly to the modified packages.
-- **Label Creation**: New labels will be added _after_ a new integration merges to the `main` branch. Before that time, use the general `New Integration` label.
+- **Label Creation**: `Integration:*` labels are created automatically _after_ a new integration merges to the `main` branch. This ensures the label reflects the final package `name` from `manifest.yml`, which can still change during review. Do not create the label manually beforehand — use the general `New Integration` label on the PR instead.
 
 ## Team Labels
 
@@ -66,4 +66,4 @@ The integrations repository uses several types of labels to manage issues and pu
     - `bugfix`, `enhancement`, and `breaking-change` should be applied based on the change types added to the changelog.yml files in the pull request
     - `dashboard` should be applied when a file matching `<package_path>/kibana/dashboard/*.json` is added or modified (where `<package_path>` is the repo-relative path to a package directory, typically under `packages/`)
     - `documentation` should be applied when any file with a `.md` extension is added or modified 
-    - `New Integration` is applied when a new package is added
+    - `New Integration` is applied when a new package is added. It serves as a stand-in for the eventual `Integration:{package_name}` label, which is only created once the package merges to `main` (see [Integration Labels](#integration-labels))
